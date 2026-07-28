@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "public": [
+    "profile.md",
+    "portrait.md",
+    "now.md",
+    "projects.md",
+    "products.md",
+    "platform-overview.md",
+    "platform-technical-boundaries.md",
+    "platform-engineering-operations.md",
+    "platform-accounts-and-api-keys.md",
+    "platform-agent-registration.md",
+    "platform-api-compatibility.md",
+    "platform-client-guides.md",
+    "platform-image-studio.md",
+    "platform-video-studio.md",
+    "platform-privacy-and-support.md",
+    "platform-live-catalog.md"
+  ]
+}

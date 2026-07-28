@@ -1,0 +1,343 @@
+{
+  "version": 2,
+  "documents": {
+    "profile.md": {
+      "visibility": "public",
+      "stability": "historical",
+      "verified_at": "2026-07-27",
+      "sources": ["user-provided profile and resume facts"]
+    },
+    "portrait.md": {
+      "visibility": "public",
+      "stability": "evolving",
+      "verified_at": "2026-07-27",
+      "sources": ["user-provided personal portrait facts"]
+    },
+    "now.md": {
+      "visibility": "public",
+      "stability": "evolving",
+      "verified_at": "2026-07-27",
+      "sources": ["user-provided current-status facts"]
+    },
+    "projects.md": {
+      "visibility": "public",
+      "stability": "historical",
+      "verified_at": "2026-07-27",
+      "sources": ["user-provided project narratives"]
+    },
+    "products.md": {
+      "visibility": "public",
+      "stability": "evolving",
+      "verified_at": "2026-07-27",
+      "sources": ["user-provided product facts", "Bandao website source allowlist", "reviewed non-sensitive Bandao service source"]
+    },
+    "platform-overview.md": {
+      "visibility": "public",
+      "stability": "evolving",
+      "verified_at": "2026-07-27",
+      "sources": ["Bandao public website", "Bandao public status API", "reviewed bandao-web source"],
+      "stable_id": "platform.overview",
+      "topic": "bandao_platform_overview",
+      "aliases": ["Bandao AI", "半岛 AI", "代理平台", "平台现状", "网站入口"],
+      "summary": "Bandao AI 当前可核验的用途、公开页面、前端形态、New API 关系和公开知识边界。",
+      "content_version": "1.0.0",
+      "source_revision": "bandao-ai-platform@b67b2f841b8c43fccff4953db2159efe16f34ccd+reviewed-worktree-2026-07-27",
+      "last_reviewed": "2026-07-27",
+      "verification_status": "verified_online_and_source",
+      "live_links": [
+        "https://www.bandao-ai.com/",
+        "https://www.bandao-ai.com/api/status",
+        "https://www.bandao-ai.com/pricing"
+      ],
+      "provenance_paths": [
+        "bandao-web/src/App.jsx",
+        "bandao-web/src/config.js",
+        "bandao-web/src/components/SiteFooter.jsx"
+      ]
+    },
+    "platform-technical-boundaries.md": {
+      "visibility": "public",
+      "stability": "evolving",
+      "verified_at": "2026-07-27",
+      "sources": ["reviewed Bandao frontend, business server and MCP source", "pinned New API upstream source", "dated live checks"],
+      "stable_id": "platform.technical_boundaries",
+      "topic": "bandao_technical_architecture",
+      "aliases": ["平台架构", "技术组成", "项目边界", "bandao-web", "bandao-server", "bandao-admin", "bandao-monitor", "New API", "bandao-mcp"],
+      "summary": "React 前端、New API 基础、内部治理、监控、视频业务服务、注册 MCP 和个人 Agent 的职责与证据边界。",
+      "content_version": "1.1.0",
+      "source_revision": "new-api@bc14c18f6024e79cba1c08d02cd007796e12d668+bandao-ai-platform@b67b2f841b8c43fccff4953db2159efe16f34ccd+reviewed-worktree-2026-07-27",
+      "last_reviewed": "2026-07-27",
+      "verification_status": "verified_online_and_source",
+      "live_links": [
+        "https://www.bandao-ai.com/api/status",
+        "https://bandao-ai.com/mcp-health",
+        "https://github.com/QuantumNous/new-api"
+      ],
+      "provenance_paths": [
+        "bandao-web/src/App.jsx",
+        "bandao-web/src/config.js",
+        "bandao-server/server/index.ts",
+        "bandao-server/server/modules/video-flow/routes.ts",
+        "bandao-server/server/modules/video-flow/proxy.ts",
+        "bandao-server/server/modules/video-flow/lock.ts",
+        "bandao-admin/package.json",
+        "bandao-admin/server/lib/cost-engine.ts",
+        "bandao-admin/server/lib/governance.ts",
+        "bandao-monitor/package.json",
+        "bandao-monitor/server/monitor.ts",
+        "bandao-monitor/server/alert-engine.ts",
+        "bandao-mcp/src/index.js",
+        "bandao-mcp/src/http-server.js",
+        "bandao-mcp/src/bandao-client.js",
+        "QuantumNous/new-api@bc14c18f6024e79cba1c08d02cd007796e12d668/router/relay-router.go",
+        "QuantumNous/new-api@bc14c18f6024e79cba1c08d02cd007796e12d668/router/api-router.go",
+        "QuantumNous/new-api@bc14c18f6024e79cba1c08d02cd007796e12d668/middleware/auth.go",
+        "QuantumNous/new-api@bc14c18f6024e79cba1c08d02cd007796e12d668/model/token.go"
+      ]
+    },
+    "platform-engineering-operations.md": {
+      "visibility": "public",
+      "stability": "evolving",
+      "verified_at": "2026-07-27",
+      "sources": ["reviewed non-sensitive bandao-admin and bandao-monitor source"],
+      "stable_id": "platform.engineering_operations",
+      "topic": "bandao_engineering_operations",
+      "aliases": ["平台工程", "运维工具", "bandao-admin", "bandao-monitor", "成本治理", "模型治理", "监控告警"],
+      "summary": "Bandao AI 本地源码中的成本与模型治理工具、独立监控告警服务及其证据边界。",
+      "content_version": "1.0.0",
+      "source_revision": "bandao-ai-platform@b67b2f841b8c43fccff4953db2159efe16f34ccd",
+      "last_reviewed": "2026-07-27",
+      "verification_status": "verified_source_only",
+      "live_links": [],
+      "provenance_paths": [
+        "bandao-admin/package.json",
+        "bandao-admin/server/lib/cost-engine.ts",
+        "bandao-admin/server/lib/platform-cost-engine.ts",
+        "bandao-admin/server/lib/governance.ts",
+        "bandao-admin/server/lib/group-profiles.ts",
+        "bandao-monitor/package.json",
+        "bandao-monitor/server/monitor.ts",
+        "bandao-monitor/server/alert-engine.ts",
+        "bandao-monitor/server/new-api-client.ts"
+      ]
+    },
+    "platform-accounts-and-api-keys.md": {
+      "visibility": "public",
+      "stability": "evolving",
+      "verified_at": "2026-07-27",
+      "sources": ["Bandao registration pages", "public pricing and model APIs", "reviewed account and token frontend source"],
+      "stable_id": "platform.accounts_and_api_keys",
+      "topic": "bandao_accounts_api_keys_groups",
+      "aliases": ["注册登录", "API Key", "令牌", "Key 分组", "模型可见性"],
+      "summary": "Bandao AI 的注册规则、API Key 鉴权、Key 分组与模型可见性的关系。",
+      "content_version": "1.1.0",
+      "source_revision": "new-api@bc14c18f6024e79cba1c08d02cd007796e12d668+bandao-ai-platform@b67b2f841b8c43fccff4953db2159efe16f34ccd+reviewed-worktree-2026-07-27",
+      "last_reviewed": "2026-07-27",
+      "verification_status": "verified_online_and_source",
+      "live_links": [
+        "https://www.bandao-ai.com/sign-up",
+        "https://www.bandao-ai.com/sign-in",
+        "https://www.bandao-ai.com/api/pricing",
+        "https://www.bandao-ai.com/v1/models"
+      ],
+      "provenance_paths": [
+        "bandao-web/public/codex/app.js",
+        "bandao-web/public/openclaw/app.js",
+        "bandao-web/src/utils/userTokens.js",
+        "bandao-web/src/config.js",
+        "QuantumNous/new-api@bc14c18f6024e79cba1c08d02cd007796e12d668/controller/group.go",
+        "QuantumNous/new-api@bc14c18f6024e79cba1c08d02cd007796e12d668/controller/model.go",
+        "QuantumNous/new-api@bc14c18f6024e79cba1c08d02cd007796e12d668/middleware/auth.go",
+        "QuantumNous/new-api@bc14c18f6024e79cba1c08d02cd007796e12d668/model/token.go"
+      ]
+    },
+    "platform-agent-registration.md": {
+      "visibility": "public",
+      "stability": "evolving",
+      "verified_at": "2026-07-27",
+      "sources": ["live personal Agent page and MCP reachability checks", "reviewed MCP source", "personal Agent confirmation contract"],
+      "stable_id": "platform.agent_registration",
+      "topic": "bandao_agent_registration",
+      "aliases": ["Agent 注册", "帮我注册 Bandao", "确认卡", "一次性 Key", "MCP 注册"],
+      "summary": "通过个人 Agent 提出 Bandao 注册、在聊天外确认、一次展示 Key 的流程和秘密边界。",
+      "content_version": "1.1.0",
+      "source_revision": "workspace-review+live-check-2026-07-27",
+      "last_reviewed": "2026-07-27",
+      "verification_status": "verified_entry_and_source_no_live_registration",
+      "live_links": [
+        "https://showme.bandao-ai.com/agent/",
+        "https://bandao-ai.com/mcp",
+        "https://bandao-ai.com/mcp-health",
+        "https://www.bandao-ai.com/sign-in"
+      ],
+      "provenance_paths": [
+        "bandao-mcp/src/index.js",
+        "bandao-mcp/src/http-server.js",
+        "bandao-mcp/src/bandao-client.js",
+        "src/personal_agent/tools/platform_registration/tool.py",
+        "src/personal_agent/agent/actions/service.py",
+        "src/personal_agent/domain/action.py",
+        "src/personal_agent/infrastructure/persistence/pending_action_store.py",
+        "openspec/changes/remote-mcp-and-platform-knowledge/specs/action-confirmation/spec.md",
+        "openspec/changes/remote-mcp-and-platform-knowledge/specs/guarded-mcp-actions/spec.md"
+      ]
+    },
+    "platform-api-compatibility.md": {
+      "visibility": "public",
+      "stability": "evolving",
+      "verified_at": "2026-07-27",
+      "sources": ["dated Bandao endpoint checks", "reviewed Bandao client requests", "pinned New API upstream router source"],
+      "stable_id": "platform.api_compatibility",
+      "topic": "bandao_api_compatibility",
+      "aliases": ["OpenAI 兼容", "Anthropic 兼容", "Responses API", "Chat Completions", "Messages API", "模型接口"],
+      "summary": "Bandao 模型 API 的已核验入口、鉴权方式，以及模型、分组和接口兼容不能一概而论的边界。",
+      "content_version": "1.1.0",
+      "source_revision": "new-api@bc14c18f6024e79cba1c08d02cd007796e12d668+live-check-2026-07-27",
+      "last_reviewed": "2026-07-27",
+      "verification_status": "verified_online_and_source",
+      "live_links": [
+        "https://www.bandao-ai.com/v1/models",
+        "https://www.bandao-ai.com/v1/chat/completions",
+        "https://www.bandao-ai.com/v1/responses",
+        "https://www.bandao-ai.com/v1/messages",
+        "https://www.bandao-ai.com/v1/images/generations",
+        "https://github.com/QuantumNous/new-api"
+      ],
+      "provenance_paths": [
+        "bandao-web/src/utils/imageGeneration.js",
+        "bandao-web/src/utils/videoTasks.js",
+        "bandao-web/public/codex/client-configs.js",
+        "QuantumNous/new-api@bc14c18f6024e79cba1c08d02cd007796e12d668/router/relay-router.go",
+        "QuantumNous/new-api@bc14c18f6024e79cba1c08d02cd007796e12d668/model/pricing.go",
+        "QuantumNous/new-api@bc14c18f6024e79cba1c08d02cd007796e12d668/relay/constant/relay_mode.go"
+      ]
+    },
+    "platform-client-guides.md": {
+      "visibility": "public",
+      "stability": "evolving",
+      "verified_at": "2026-07-27",
+      "sources": ["live Bandao client guide pages", "reviewed client configuration and helper source"],
+      "stable_id": "platform.client_guides",
+      "topic": "bandao_client_integrations",
+      "aliases": ["Codex 接入", "Claude Code 接入", "OpenClaw 接入", "客户端配置", "一键配置"],
+      "summary": "Codex、Claude Code 和 OpenClaw 当前接入地址、配置约定与共同排查顺序。",
+      "content_version": "1.1.0",
+      "source_revision": "workspace-review+live-check-2026-07-27",
+      "last_reviewed": "2026-07-27",
+      "verification_status": "verified_online_and_source",
+      "live_links": [
+        "https://www.bandao-ai.com/bandao-home/codex/",
+        "https://www.bandao-ai.com/bandao-home/claude-code/",
+        "https://www.bandao-ai.com/bandao-home/openclaw/"
+      ],
+      "provenance_paths": [
+        "bandao-web/public/codex/client-configs.js",
+        "bandao-web/public/codex/codex-scripts.js",
+        "bandao-web/public/codex/app.js",
+        "bandao-web/public/openclaw/index.html",
+        "bandao-web/public/openclaw/setup-scripts.js"
+      ]
+    },
+    "platform-image-studio.md": {
+      "visibility": "public",
+      "stability": "evolving",
+      "verified_at": "2026-07-27",
+      "sources": ["live image page", "reviewed image frontend source"],
+      "stable_id": "platform.image_studio",
+      "topic": "bandao_image_generation",
+      "aliases": ["图片工作台", "AI 生图", "参考图生图", "提示词反推", "gpt-image-2"],
+      "summary": "图片工作台的入口、文本与参考图两种生成方式、提示词辅助和浏览器本地记录。",
+      "content_version": "1.1.0",
+      "source_revision": "workspace-review+live-check-2026-07-27",
+      "last_reviewed": "2026-07-27",
+      "verification_status": "verified_online_and_source",
+      "live_links": ["https://www.bandao-ai.com/bandao-home/image/"],
+      "provenance_paths": [
+        "bandao-web/src/config.js",
+        "bandao-web/src/pages/ImageGeneratorPage.jsx",
+        "bandao-web/src/utils/imageGeneration.js",
+        "bandao-web/src/utils/userTokens.js"
+      ]
+    },
+    "platform-video-studio.md": {
+      "visibility": "public",
+      "stability": "evolving",
+      "verified_at": "2026-07-27",
+      "sources": ["live video page", "reviewed video frontend and business-server source"],
+      "stable_id": "platform.video_studio",
+      "topic": "bandao_video_generation",
+      "aliases": ["视频工作台", "AI 视频", "视频服务忙", "VIDEO_GENERATOR_BUSY", "视频单任务"],
+      "summary": "视频脚本、素材词、模型选择、尽力式单任务流控、状态轮询和浏览器本地记录。",
+      "content_version": "1.1.0",
+      "source_revision": "workspace-review+live-check-2026-07-27",
+      "last_reviewed": "2026-07-27",
+      "verification_status": "verified_online_and_source",
+      "live_links": ["https://www.bandao-ai.com/bandao-home/video/"],
+      "provenance_paths": [
+        "bandao-web/src/config.js",
+        "bandao-web/src/components/video/ApiKeyPickerModal.jsx",
+        "bandao-web/src/components/video/VideoCreationForm.jsx",
+        "bandao-web/src/utils/videoTasks.js",
+        "bandao-web/src/utils/userTokens.js",
+        "bandao-web/src/hooks/useVideoTasks.js",
+        "bandao-server/server/index.ts",
+        "bandao-server/server/modules/video-flow/routes.ts",
+        "bandao-server/server/modules/video-flow/lock.ts",
+        "bandao-server/server/modules/video-flow/reconcile.ts"
+      ]
+    },
+    "platform-privacy-and-support.md": {
+      "visibility": "public",
+      "stability": "evolving",
+      "verified_at": "2026-07-27",
+      "sources": ["reviewed browser storage and analytics source", "Bandao public status and performance APIs"],
+      "stable_id": "platform.privacy_and_support",
+      "topic": "bandao_local_data_analytics_support",
+      "aliases": ["浏览器保存什么", "localStorage", "访问统计", "性能指标", "故障排查", "联系方式"],
+      "summary": "图片和视频本地记录、网站统计事件、动态性能数据和脱敏排查方式。",
+      "content_version": "1.1.0",
+      "source_revision": "workspace-review+live-check-2026-07-27",
+      "last_reviewed": "2026-07-27",
+      "verification_status": "verified_online_and_source",
+      "live_links": [
+        "https://www.bandao-ai.com/api/perf-metrics",
+        "https://www.bandao-ai.com/bandao-home/contact/"
+      ],
+      "provenance_paths": [
+        "bandao-web/index.html",
+        "bandao-web/src/analytics/index.js",
+        "bandao-web/src/analytics/useScrollDepth.js",
+        "bandao-web/src/analytics/useSectionDwell.js",
+        "bandao-web/src/hooks/useAuthSession.js",
+        "bandao-web/src/hooks/useVideoTasks.js",
+        "bandao-web/src/pages/ImageGeneratorPage.jsx",
+        "bandao-web/src/utils/videoTasks.js",
+        "bandao-web/public/codex/app.js",
+        "bandao-web/public/openclaw/setup-scripts.js"
+      ]
+    },
+    "platform-live-catalog.md": {
+      "visibility": "public",
+      "stability": "live",
+      "verified_at": "generated",
+      "sources": ["Bandao public status API", "Bandao public pricing API"],
+      "stable_id": "platform.live_catalog",
+      "topic": "bandao_live_models_groups_status",
+      "aliases": ["当前模型", "模型列表", "Key 分组", "站点状态", "pricing_version", "在线目录"],
+      "summary": "由固定公开接口生成并带同步时间的站点状态、模型、分组和接口类型快照。",
+      "content_version": "1.0.0",
+      "source_revision": "pricing-a42d372ccf0b5dd13ecf71203521f9d2@2026-07-27T04:11:03Z",
+      "last_reviewed": "2026-07-27",
+      "verification_status": "verified_online_snapshot",
+      "live_links": [
+        "https://www.bandao-ai.com/api/status",
+        "https://www.bandao-ai.com/api/pricing",
+        "https://www.bandao-ai.com/pricing"
+      ],
+      "provenance_paths": [
+        "src/personal_agent/integrations/bandao_public.py",
+        "scripts/sync_bandao_public_knowledge.py"
+      ]
+    }
+  }
+}

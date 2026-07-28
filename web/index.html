@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f7f3" />
+    <meta
+      name="description"
+      content="半岛的个人 Agent，以第一人称分享公开的经历、项目、兴趣和最近的探索。"
+    />
+    <title>半岛的 Agent</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="半岛的 Agent 首页">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span class="brand-copy">
+            <strong>半岛的 Agent</strong>
+            <small>PERSONAL KNOWLEDGE / CONVERSATION</small>
+          </span>
+        </a>
+
+        <div class="topbar-actions">
+          <div class="health" id="healthStatus" data-state="checking" aria-live="polite">
+            <span class="health-dot" aria-hidden="true"></span>
+            <span id="healthText">正在连接</span>
+          </div>
+          <button
+            class="icon-button tooltip"
+            id="clearConversation"
+            type="button"
+            aria-label="清空对话"
+            data-tooltip="清空对话"
+          >
+            <span aria-hidden="true">↺</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="context-panel" aria-labelledby="agentTitle">
+          <div class="context-copy">
+            <p class="overline"><span></span> TANG PENG / PERSONAL AGENT</p>
+            <h1 id="agentTitle">半岛的<br />个人 Agent</h1>
+            <p class="agent-disclosure">
+              它知道我公开过的事情，也能和你正常聊两句；不知道的就不瞎猜。
+            </p>
+          </div>
+
+          <div class="knowledge-orbit" aria-hidden="true">
+            <canvas id="knowledgeCanvas"></canvas>
+            <div class="orbit-core">
+              <span>TP</span>
+              <small>PUBLIC DATA</small>
+            </div>
+          </div>
+
+          <div class="agent-index">
+            <section class="scope-index" aria-label="现有资料能告诉你什么">
+              <div class="index-heading">
+                <span>现有资料能告诉你什么</span>
+                <strong id="knowledgeCount">--</strong>
+              </div>
+              <ol>
+                <li><span>01</span>工作与经历</li>
+                <li><span>02</span>项目与复盘</li>
+                <li><span>03</span>产品与链接</li>
+                <li><span>04</span>最近的研究</li>
+                <li><span>05</span>性格与生活</li>
+              </ol>
+            </section>
+
+            <section class="capability-index" aria-label="现在能做什么">
+              <div class="index-heading">
+                <span>现在能做什么</span>
+              </div>
+              <ol>
+                <li><span>01</span>查找并引用公开资料</li>
+                <li><span>02</span>正常聊天</li>
+                <li><span>03</span>创建 Bandao AI 账号</li>
+              </ol>
+            </section>
+          </div>
+
+          <nav class="profile-links" aria-label="半岛的公开链接">
+            <a href="https://github.com/Bandao-f/" target="_blank" rel="noreferrer">
+              GitHub <span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://www.bandao-ai.com/" target="_blank" rel="noreferrer">
+              Bandao AI <span aria-hidden="true">↗</span>
+            </a>
+          </nav>
+        </aside>
+
+        <section class="conversation-panel" aria-label="与半岛的个人 Agent 对话">
+          <div class="conversation-toolbar">
+            <div class="mode-label">
+              <span>对话模式</span>
+              <small id="modeCaption">由 Agent 判断</small>
+            </div>
+            <div class="segmented-control" role="radiogroup" aria-label="选择对话模式">
+              <button
+                type="button"
+                role="radio"
+                aria-checked="true"
+                class="mode-option is-active"
+                data-mode="auto"
+              >
+                自动
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked="false"
+                class="mode-option"
+                data-mode="knowledge"
+              >
+                个人资料
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked="false"
+                class="mode-option"
+                data-mode="chat"
+              >
+                闲聊
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="conversation-log"
+            id="conversationLog"
+            role="log"
+            aria-live="polite"
+            aria-relevant="additions"
+            aria-label="对话记录"
+          >
+            <div class="conversation-date" id="conversationDate"></div>
+            <div class="message message-assistant is-intro">
+              <div class="message-identity" aria-hidden="true">TP<span>AI</span></div>
+              <div class="message-body">
+                <div class="message-name">
+                  <strong>半岛</strong>
+                  <span>个人 Agent</span>
+                </div>
+                <p>嗨，我是半岛。这里是我做的个人 Agent，想聊工作、项目、LOL，或者随便聊两句都行。</p>
+                <div class="message-meta">
+                  <span class="meta-mode">身份说明</span>
+                  <span>本人语气</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="suggestions" id="suggestions" aria-label="推荐问题"></div>
+          </div>
+
+          <section
+            class="action-region"
+            id="actionRegion"
+            aria-live="polite"
+            aria-label="操作信息"
+            hidden
+          ></section>
+
+          <div class="composer-region">
+            <form class="composer" id="chatForm">
+              <label class="sr-only" for="messageInput">输入消息</label>
+              <textarea
+                id="messageInput"
+                name="message"
+                rows="1"
+                maxlength="2000"
+                autocomplete="off"
+                placeholder="问一个关于我的问题…"
+                aria-describedby="composerNote"
+              ></textarea>
+              <div class="composer-actions">
+                <span class="character-count" id="characterCount" aria-live="polite"></span>
+                <button class="send-button tooltip" id="sendButton" type="submit" aria-label="发送消息" data-tooltip="发送">
+                  <span aria-hidden="true">↑</span>
+                </button>
+              </div>
+            </form>
+            <p class="composer-note" id="composerNote">
+              密码和 API Key 不要发到聊天里；注册时只在确认卡中填写密码
+              <span aria-hidden="true">·</span>
+              <span id="sessionNote">本次对话保存在当前浏览器</span>
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="assistantMessageTemplate">
+      <div class="message message-assistant">
+        <div class="message-identity" aria-hidden="true">TP<span>AI</span></div>
+        <div class="message-body">
+          <div class="message-name">
+            <strong>半岛</strong>
+            <span>个人 Agent</span>
+          </div>
+          <div class="message-content"></div>
+          <div class="message-meta"></div>
+          <div class="message-sources"></div>
+        </div>
+      </div>
+    </template>
+
+    <template id="userMessageTemplate">
+      <div class="message message-user">
+        <div class="message-body">
+          <div class="message-name"><strong>访客</strong></div>
+          <div class="message-content"></div>
+        </div>
+      </div>
+    </template>
+
+    <template id="typingTemplate">
+      <div class="message message-assistant message-typing" aria-label="Agent 正在回复">
+        <div class="message-identity" aria-hidden="true">TP<span>AI</span></div>
+        <div class="message-body">
+          <div class="message-name">
+            <strong>半岛</strong>
+            <span>正在组织回答</span>
+          </div>
+          <div class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </template>
+
+    <noscript>这个页面需要启用 JavaScript 才能进行对话。</noscript>
+  </body>
+</html>
